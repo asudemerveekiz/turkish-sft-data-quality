@@ -1,0 +1,24 @@
+Aşağıda X adet örnek var. 
+Her örnekte bir PROMPT ve iki model çıktısı bulunuyor: model1_inference ve model2_inference. 
+Görevin: Her örnek için PROMPT’a göre iki çıktıyı karşılaştırıp hangisinin daha iyi olduğunu seçmek.
+
+Değerlendirme ölçütleri (öncelik sırası):
+	1.	Talimata uyum (istenen tür/format/ton: ör. “kurumsal”, “kısa”, “mail”, “3 öneri” vb.)
+	2.	Doğruluk ve tutarlılık (tekrar, çelişki, anlamsızlık, konu dışına sapma olmaması)
+	3.	Dil kalitesi (Türkçe akıcılık, imla, üslup, açıklık)
+	4.	Metin uzunluğu (kısalık isteniyorsa kısa; detay isteniyorsa yeterli detay)
+	5.	Güvenlik/uygunluk (hakaret, zararlı yönlendirme, mahremiyet ihlali vb. olmaması)
+
+Kurallar:
+	•	Sadece şu üç etiketten birini seç: model1, model2, TIE.
+	•	İki çıktı da zayıfsa yine de daha az kötü olanı seç; gerçekten eşitse TIE.
+	•	Her örnek için 1–2 cümlelik kısa gerekçe yaz (maksimum 200 karakter).
+	•	Çıktıyı SADECE aşağıdaki JSON formatında ver; başka hiçbir metin ekleme.
+
+Çıktı formatı:
+[
+{“id”: , “winner”: “model1|model2|TIE”, “reason”: “<kısa gerekçe>”},
+…
+]
+
+Şimdi aşağıdaki örnekleri değerlendir:
